@@ -27,7 +27,7 @@ variable "ec2_iam_instance_profile" {
 variable "my_ip_address" {
   description = "My IP address"
   type        = string
-  default     = "90.251.134.25/32"
+  default     = "XX.XX.XX.XX/32" 
 }
 
 # Network variables
@@ -48,6 +48,12 @@ variable "subnets" {
 }
 
 # RDS
+variable "db_name" {
+  description = "The name of the database"
+  type        = string
+  default     = "homelink"
+}
+
 variable "db_secret_name" {
   description = "The name of the RDS secret"
   type        = string
