@@ -1,0 +1,10 @@
+rules: []
+
+paths:
+  exclude: []
+
+ignore-rules:
+  - id: terraform.aws.security.aws-ec2-has-public-ip.aws-ec2-has-public-ip
+    paths:
+      - ec2.tf
+    reason: "Public IP required for demo purposes - in production a load balancer would be used instead"
