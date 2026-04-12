@@ -26,3 +26,10 @@ jobs:
     needs: secrets-scanning
     uses: ./.github/workflows/sca.yml
     secrets: inherit
+
+  deploy:
+    name: Deploy
+    needs: [sast, sca]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit

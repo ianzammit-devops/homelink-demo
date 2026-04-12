@@ -1,0 +1,38 @@
+# .github/workflows/deploy.yml
+name: Deploy
+
+on:
+  workflow_call:
+
+jobs:
+  deploy:
+    name: Deploy to EC2 via CodeDeploy
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials via OIDC
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: eu-west-2
+
+      - name: Create deployment bundle and upload to S3
+        run: |
+          aws deploy push \
+            --application-name homelink-demo \
+            --s3-location s3://homelink-demo-sql-bucket/deployments/homelink-demo.zip \
+            --source .
+
+      - name: Trigger CodeDeploy deployment
+        run: |
+          aws deploy create-deployment \
+            --application-name homelink-demo \
+            --deployment-group-name homelink-demo-deployment-group \
+            --s3-location bucket=homelink-demo-sql-bucket,key=deployments/homelink-demo.zip,bundleType=zip \
+            --deployment-config-name CodeDeployDefault.OneAtATime \
+            --description "Deployment from GitHub Actions - ${{ github.sha }}"
