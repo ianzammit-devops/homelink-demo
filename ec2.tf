@@ -33,13 +33,13 @@ resource "aws_security_group" "web_server_sg" {
   }
 }
 
-resource "aws_instance" "web_server" {
+# Public IP required for demo purposes - in production a load balancer would be used instead
+resource "aws_instance" "web_server" { # nosemgrep: terraform.aws.security.aws-ec2-has-public-ip.aws-ec2-has-public-ip
   depends_on = [aws_db_instance.default]
 
   ami                         = var.ec2_ami
   instance_type               = var.ec2_instance_type
-  # Public IP required for demo purposes - in production a load balancer would be used instead
-  associate_public_ip_address = true # nosemgrep: terraform.aws.security.aws-ec2-has-public-ip.aws-ec2-has-public-ip
+  associate_public_ip_address = true 
   subnet_id                   = aws_subnet.subnets["public"].id
   security_groups             = [aws_security_group.web_server_sg.id]
   key_name                    = "terraform-public-private"
