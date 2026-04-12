@@ -1,3 +1,4 @@
+# .github/workflows/pipeline.yml
 name: CI Pipeline
 
 on:
@@ -19,6 +20,10 @@ jobs:
     needs: secrets-scanning
     uses: ./.github/workflows/sast.yml
     secrets: inherit
+    permissions:
+      security-events: write
+      actions: read
+      contents: read
 
   sca:
     name: SCA
