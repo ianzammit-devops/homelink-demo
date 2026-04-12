@@ -1,0 +1,27 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  secrets-scanning:
+    name: Secrets Scanning
+    uses: ./.github/workflows/secrets-scanning.yml
+    secrets: inherit
+
+  sast:
+    name: SAST
+    needs: secrets-scanning
+    uses: ./.github/workflows/sast.yml
+    secrets: inherit
+
+  sca:
+    name: SCA
+    needs: secrets-scanning
+    uses: ./.github/workflows/sca.yml
+    secrets: inherit
