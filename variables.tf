@@ -27,7 +27,7 @@ variable "ec2_iam_instance_profile" {
 variable "my_ip_address" {
   description = "My IP address"
   type        = string
-  default     = "XX.XX.XX.XX/32" 
+  default     = "XX.XX.XX.XX/32"
 }
 
 # Network variables

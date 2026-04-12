@@ -65,4 +65,5 @@ resource "aws_db_instance" "default" {
   db_subnet_group_name   = aws_db_subnet_group.default.name
   publicly_accessible    = false
   vpc_security_group_ids = [aws_security_group.rds_sg.id]
+  enabled_cloudwatch_logs_exports = ["error", "general", "slowquery"]
 }

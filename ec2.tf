@@ -38,6 +38,8 @@ resource "aws_instance" "web_server" {
 
   ami                         = var.ec2_ami
   instance_type               = var.ec2_instance_type
+  # nosemgrep: terraform.aws.security.aws-ec2-has-public-ip.aws-ec2-has-public-ip
+  # Public IP required for demo purposes - in production a load balancer would be used instead
   associate_public_ip_address = true
   subnet_id                   = aws_subnet.subnets["public"].id
   security_groups             = [aws_security_group.web_server_sg.id]
@@ -50,6 +52,10 @@ resource "aws_instance" "web_server" {
     db_secret_name           = var.db_secret_name
     github_token_secret_name = var.github_deploy_token_secret_name
   })
+
+  metadata_options {
+    http_tokens = "required"
+  }
 
   tags = {
     Name = "Apache-PHP-Web-Server-Terraform"
