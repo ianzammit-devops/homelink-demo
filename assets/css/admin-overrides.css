@@ -1,0 +1,123 @@
+/* Homelink admin — small tweaks on top of Tabler */
+
+a.table-sort:hover {
+    text-decoration: underline !important;
+}
+
+
+/* Auth login: blue page, white card */
+body.auth-login {
+    background-color: #206bc4;
+    background-image: linear-gradient(165deg, #1a4d7a 0%, #206bc4 42%, #184d9e 100%);
+}
+
+body.auth-login .auth-login-brand {
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+body.auth-login .auth-login-brand:hover {
+    color: #f0f4ff;
+}
+
+body.auth-login .auth-login-card,
+body.auth-login .auth-login-card .card-header,
+body.auth-login .auth-login-card .card-body,
+body.auth-login .auth-login-card .card-footer {
+    background-color: #fff;
+    color: var(--tblr-body-color, #1d273b);
+}
+
+body.auth-login .auth-login-card .card-header {
+    border-bottom-color: rgba(0, 0, 0, 0.08);
+}
+
+body.auth-login .auth-login-card .card-footer {
+    border-top-color: rgba(0, 0, 0, 0.08);
+}
+
+body.auth-login .page.page-center {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: center;
+    background: transparent;
+}
+
+body.auth-login .page.page-center > .container {
+    margin-top: auto;
+    margin-bottom: auto;
+}
+
+.font-mono-tight {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+}
+
+/* Actions column: force layout inside Tabler tables (card-table often flattens .btn) */
+.td-device-actions {
+    vertical-align: middle !important;
+    white-space: nowrap;
+}
+
+td.td-device-actions .device-actions {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    gap: 0.625rem !important;
+    width: 100%;
+    min-width: 11rem;
+}
+
+td.td-device-actions .device-actions form {
+    display: flex !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    flex: 0 0 auto;
+}
+
+td.td-device-actions .device-actions .btn-device-action {
+    min-width: 5.25rem !important;
+    max-width: none !important;
+    width: 5.25rem !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+    flex: 0 0 auto !important;
+}
+
+/* Status: strong semantic colours + black text (readable on dark theme) */
+.device-status-badge {
+    display: inline-block;
+    padding: 0.4em 0.7em;
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    border-radius: var(--tblr-border-radius, 0.25rem);
+    color: #0a0a0a !important;
+    border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.device-status-online {
+    background-color: #22c55e !important;
+}
+
+.device-status-offline {
+    background-color: #9ca3af !important;
+}
+
+.device-status-maintenance {
+    background-color: #eab308 !important;
+}
+
+.device-status-decommissioned {
+    background-color: #ef4444 !important;
+}
+
+.device-status-default {
+    background-color: #adb5bd !important;
+}
