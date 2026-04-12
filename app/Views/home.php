@@ -28,7 +28,7 @@
         </header>
 
         <section aria-labelledby="catalog-heading">
-            <h1 id="catalog-heading">Hardware that stays connected</h1>
+            <h1 id="catalog-heading">Hardware that stays connected In Production</h1>
             <p class="lede">
                 Explore our IoT lineup—sensors, gateways, cameras, and actuators built for reliable field deployment.
                 Demo catalog uses one product photo for every card.
