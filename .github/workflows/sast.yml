@@ -18,5 +18,3 @@ jobs:
           config: >-
             p/php
             p/owasp-top-ten
-        env:
-          SEMGREP_RULES: semgrep.yml
