@@ -2,6 +2,10 @@
 # Operating Specific Junk Files
 #-------------------------
 
+# Codeigniter
+/writable/
+/tests/
+
 # OS X
 .DS_Store
 .AppleDouble
