@@ -64,7 +64,7 @@ Storing long-lived AWS access keys in GitHub Secrets is a common approach, but i
 
 - **Why I used codeDeploy**
 
-I chose CodeDeploy primarily because it provides **deployment auditability** and **built-in rollback** capabilities out of the box.
+  I chose CodeDeploy primarily because it provides **deployment auditability** and **built-in rollback** capabilities out of the box.
 
 
 --- 
@@ -83,6 +83,12 @@ I chose CodeDeploy primarily because it provides **deployment auditability** and
 To ensure the Terraform committed to `main` contains **no secrets** and avoids common **misconfigurations**, I implemented a CI pipeline that runs **Gitleaks** for secret scanning and **tfsec** for Terraform security/configuration checks.
 
 As part of the repository configuration, I set up **branch protection** on `main`, enforced **pull requests** for all merges, and required **GitHub Actions checks** to pass before changes can be merged.
+
+--- 
+
+## What I'd improve next
+- Write unit tests for the application and add them as a required pipeline step before deployment
+- Implement DAST scanning using OWASP ZAP against the live dev environment to catch runtime vulnerabilities that static analysis can't detect
 
 --- 
 
